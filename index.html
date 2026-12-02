@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belchior &amp; Caldas Advocacia | Advocacia Preventiva em Goiânia</title>
+<meta name="description" content="Escritório de advocacia em Goiânia (St. Garavelo) especializado em advocacia preventiva: consultoria jurídica, contratos, Direito Empresarial, Imobiliário e planejamento sucessório. Atendimento pelo WhatsApp.">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0f10;
+  --ink-2:#18181a;
+  --ink-deep:#070708;
+  --gold:#c9a24d;
+  --gold-soft:#d8b86e;
+  --cream:#fbf9f4;
+  --line:#e8e3d8;
+  --text:#1b1b1d;
+  --muted:#4a4d52;
+  --white:#fff;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 8px 24px rgba(15,15,16,.07);
+  --radius:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ico--fill{fill:currentColor;stroke:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--sans);padding:16px 30px;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-2px)}
+.btn .ico{width:18px;height:18px}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:var(--gold-soft)}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:none}
+.btn--ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn--gold{background:var(--gold);color:var(--ink)}
+.btn--gold:hover{background:var(--gold-soft)}
+.btn--dark{background:var(--ink);color:#fff}
+.btn--dark:hover{background:#2a2a2d}
+.btn--outline{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:none}
+.btn--outline:hover{background:var(--ink);color:#fff}
+.btn--sm{padding:12px 20px;font-size:14px}
+.btn--block{width:100%}
+
+/* ---------- logo ---------- */
+.logo{display:inline-flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+.logo__mono{position:relative;font:500 78px/0.9 var(--serif);letter-spacing:-.06em;color:#fff}
+.logo__mono i{font-style:italic;color:var(--gold-soft);margin-right:-.06em}
+.logo__name{font:500 21px/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;margin-top:10px}
+.logo__sub{display:flex;align-items:center;gap:10px;font:500 10px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold-soft);margin-top:8px}
+.logo__sub::before,.logo__sub::after{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.logo--sm{flex-direction:row;gap:12px}
+.logo--sm .logo__mono{font-size:34px}
+.logo--sm .logo__text{display:flex;flex-direction:column;align-items:flex-start}
+.logo--sm .logo__name{font-size:15px;letter-spacing:.2em;margin-top:0}
+.logo--sm .logo__sub{font-size:8px;margin-top:5px;letter-spacing:.38em}
+.logo--sm .logo__sub::before{display:none}
+.logo--sm .logo__sub::after{width:22px}
+
+/* ---------- sticky header ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,14,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,77,.25);transform:translateY(-100%);transition:transform .35s ease}
+.topbar.is-visible{transform:none}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{color:rgba(255,255,255,.82);font-size:14px;font-weight:500;transition:color .2s}
+.topbar nav a:hover{color:var(--gold-soft)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;padding:96px 0 80px}
+.hero__slides{position:absolute;inset:0}
+.hero__slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 8s linear}
+.hero__slide.is-active{opacity:1;transform:scale(1)}
+.hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.76) 0%,rgba(13,13,14,.86) 55%,rgba(7,7,8,.96) 100%)}
+.hero .container{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero__title{font:600 clamp(28px,4.2vw,47px)/1.22 var(--serif);font-variant:small-caps;max-width:900px;margin-top:38px;letter-spacing:.01em}
+.divider{width:88px;height:1px;background:var(--gold);margin:30px auto}
+.hero__desc{font-weight:300;font-size:clamp(16px,1.6vw,18px);color:rgba(255,255,255,.9);max-width:640px}
+.hero__local{display:flex;align-items:center;gap:8px;color:var(--gold-soft);font-size:14px;font-weight:500;margin-top:22px}
+.hero__local .ico{width:16px;height:16px}
+.actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hero__rating{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:13px;color:rgba(255,255,255,.75)}
+.stars{display:inline-flex;gap:2px;color:#f4c150}
+.stars .ico{width:15px;height:15px}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0}
+.section--white{background:#fff}
+.section__head{text-align:center;margin-bottom:48px}
+.label{display:block;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.section__title{font:600 clamp(30px,3.6vw,42px)/1.18 var(--serif);color:var(--ink)}
+.lead{font-weight:300;font-size:18px;color:var(--muted);max-width:760px;margin:16px auto 0}
+
+/* ---------- reviews ---------- */
+.rating-box{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:-16px auto 40px}
+.rating-box__num{font:600 46px/1 var(--serif);color:var(--ink)}
+.rating-box__meta{display:flex;flex-direction:column;gap:6px;text-align:left}
+.rating-box__meta .stars .ico{width:20px;height:20px}
+.rating-box__meta span{font-size:14px;color:var(--muted)}
+.reviews{position:relative}
+.reviews__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 18px}
+.reviews__track::-webkit-scrollbar{display:none}
+.review{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:16px}
+.review__top{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 var(--sans);color:#fff;background:var(--ink);flex-shrink:0}
+.review__name{font-weight:600;font-size:15px;color:var(--ink);line-height:1.3}
+.review__src{font-size:12px;color:var(--muted)}
+.review__text{font-size:15px;color:var(--muted);flex:1}
+.review__text::before{content:"“";font:600 44px/0 var(--serif);color:var(--gold);vertical-align:-18px;margin-right:4px}
+.arrow{position:absolute;top:50%;transform:translateY(-60%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);z-index:2;transition:background .2s,color .2s}
+.arrow:hover{background:var(--ink);color:#fff}
+.arrow--prev{left:-22px}.arrow--next{right:-22px}
+.center{text-align:center;margin-top:36px}
+
+/* ---------- casos grid ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 28px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,15,16,.1)}
+.icon-circle{width:52px;height:52px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);margin:0 auto 14px}
+.icon-circle .ico{width:22px;height:22px}
+.card__tag{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:8px}
+.card__title{font:500 23px/1.25 var(--serif);color:var(--ink);text-align:center;margin-bottom:12px}
+.card__desc{font-size:15px;color:var(--muted);flex:1}
+.card__cases{font-size:13px;color:var(--muted);margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line)}
+.card__cases b{color:var(--ink);font-weight:600}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(155deg,var(--ink-2) 0%,var(--ink-deep) 100%);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid rgba(201,162,77,.18);border-radius:50%}
+.cta__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;position:relative;z-index:1}
+.cta__media{border:2px solid var(--gold);border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 24px 48px rgba(0,0,0,.4)}
+.cta__media img{width:100%;height:100%;object-fit:cover}
+.cta__title{font:600 clamp(30px,3.2vw,40px)/1.2 var(--serif)}
+.cta__subtitle{font:400 22px/1.3 var(--serif);color:var(--gold-soft);margin:10px 0 18px}
+.cta__text{color:rgba(255,255,255,.85);max-width:520px}
+.cta .actions{justify-content:flex-start}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq__item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:box-shadow .2s}
+.faq__item[open]{box-shadow:var(--shadow)}
+.faq__q{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:500;font-size:15.5px;color:var(--ink)}
+.faq__q::-webkit-details-marker{display:none}
+.faq__q .ico{color:var(--gold);transition:transform .25s}
+.faq__item[open] .faq__q .ico{transform:rotate(180deg)}
+.faq__a{padding:0 24px 22px;color:var(--muted);font-size:15px}
+
+/* ---------- sobre ---------- */
+.sobre__grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+.sobre__title{font:600 clamp(30px,3.6vw,42px)/1.18 var(--serif);color:var(--ink);margin-bottom:22px}
+.sobre__text p{color:var(--muted);margin-bottom:18px}
+.sobre__text strong{color:var(--ink);font-weight:600}
+.profile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.profile__img{aspect-ratio:16/10;background:center/cover no-repeat}
+.profile__body{padding:26px 28px}
+.member{border-left:2px solid var(--gold);padding-left:14px;margin-bottom:18px}
+.member__name{font:600 20px/1.2 var(--serif);color:var(--ink)}
+.member__role{font-size:13px;color:var(--muted)}
+.insta{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--cream);transition:border-color .2s}
+.insta:hover{border-color:var(--gold)}
+.insta__ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7)}
+.insta b{display:block;color:var(--ink);font-size:15px}
+.insta span{font-size:12.5px;color:var(--muted)}
+.profile .actions{justify-content:flex-start;margin-top:22px;gap:12px}
+.gallery{position:relative;margin-top:56px}
+.gallery__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery__track::-webkit-scrollbar{display:none}
+.gallery__item{scroll-snap-align:start;aspect-ratio:3/2.4;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery__item:hover img{transform:scale(1.05)}
+
+/* ---------- áreas ---------- */
+.areas{display:flex;flex-direction:column;gap:28px}
+.area{display:grid;grid-template-columns:340px 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.area__media{min-height:240px;background:center/cover no-repeat}
+.area__body{padding:32px 36px;display:flex;flex-direction:column;justify-content:center}
+.area__title{font:500 26px/1.2 var(--serif);color:var(--ink);text-align:center;margin-bottom:12px}
+.area__desc{color:var(--muted);font-size:15px;margin-bottom:22px}
+
+/* ---------- diferenciais ---------- */
+.dif{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
+.dif .icon-circle{background:#fff;border-color:var(--gold)}
+.dif__title{font-weight:600;font-size:16px;color:var(--ink)}
+.dif__sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- form ---------- */
+.contact{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;box-shadow:0 24px 48px rgba(15,15,16,.18)}
+.contact__form{background:linear-gradient(155deg,var(--ink-2),var(--ink-deep));color:#fff;padding:52px 48px}
+.contact__title{font:600 36px/1.15 var(--serif)}
+.contact__sub{color:rgba(255,255,255,.8);font-size:15px;margin:10px 0 28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:13px;color:rgba(255,255,255,.85);font-weight:500}
+.field input,.field select,.field textarea{width:100%;font:400 15px var(--sans);color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:13px 14px;outline:none;transition:border-color .2s,background .2s}
+.field select option{color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.45)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.09)}
+.contact__hint{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:14px}
+.contact__media{position:relative;background:center/cover no-repeat;min-height:420px}
+.contact__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.35),rgba(7,7,8,.75))}
+.contact__media .logo{position:absolute;inset:0;justify-content:center;z-index:1}
+.contact__media .logo__mono{font-size:64px}
+
+/* ---------- local ---------- */
+.local{background:linear-gradient(160deg,var(--ink-2),var(--ink-deep));color:#fff;text-align:center;padding-top:88px}
+.local__title{font:600 clamp(30px,3.4vw,40px)/1.2 var(--serif)}
+.local__sub{color:rgba(255,255,255,.82);margin-top:12px;font-size:15.5px}
+.local__info{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin:22px 0 40px;font-size:14px;color:rgba(255,255,255,.75)}
+.local__info span{display:flex;align-items:center;gap:8px}
+.local__info .ico{width:16px;height:16px;color:var(--gold)}
+.map{position:relative;height:440px;background:#ddd}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.25)}
+.map__btns{position:absolute;top:16px;left:16px;display:flex;gap:10px;flex-wrap:wrap}
+.map__btns .btn{box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+/* ---------- footer ---------- */
+.footer{background:linear-gradient(160deg,var(--ink-2),var(--ink-deep));color:#f2efe8;border-top:1px solid rgba(201,162,77,.2)}
+.footer__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;padding:64px 0 44px}
+.footer .logo{align-items:flex-start}
+.footer .logo__mono{font-size:58px}
+.footer .logo__name{font-size:17px}
+.footer .logo__sub{font-size:9px}
+.footer__title{font:600 19px/1.2 var(--serif);margin-bottom:16px;color:#fff}
+.footer address,.footer li{font-style:normal;font-size:14px;color:rgba(242,239,232,.78);line-height:1.7}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer li a,.footer li{display:flex;align-items:center;gap:10px}
+.footer li a:hover{color:var(--gold-soft)}
+.footer .ico{width:17px;height:17px;color:var(--gold)}
+.social{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;font-size:14px;transition:border-color .2s,color .2s}
+.social:hover{border-color:var(--gold);color:var(--gold-soft)}
+.footer__disc{text-align:center;font-size:12px;color:rgba(242,239,232,.5);padding:0 0 26px;max-width:860px;margin:0 auto}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;font-size:13px;color:rgba(242,239,232,.65);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- floating whatsapp ---------- */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float .ico{width:30px;height:30px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .reviews__track{grid-auto-columns:calc((100% - 24px)/2)}
+  .gallery__track{grid-auto-columns:calc((100% - 20px)/2)}
+  .cta__grid,.sobre__grid{grid-template-columns:1fr;gap:44px}
+  .cta__media{max-width:560px}
+  .area{grid-template-columns:260px 1fr}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .topbar nav{display:none}
+  .arrow--prev{left:-8px}.arrow--next{right:-8px}
+}
+@media (max-width:720px){
+  .section{padding:72px 0}
+  .cta{padding:72px 0}
+  .grid3{grid-template-columns:1fr}
+  .reviews__track{grid-auto-columns:86%}
+  .gallery__track{grid-auto-columns:78%}
+  .arrow{display:none}
+  .area{grid-template-columns:1fr}
+  .area__media{min-height:200px}
+  .area__body{padding:26px 22px}
+  .contact{grid-template-columns:1fr}
+  .contact__form{padding:40px 24px}
+  .contact__media{min-height:260px}
+  .row{grid-template-columns:1fr;gap:0}
+  .footer__grid{grid-template-columns:1fr;gap:32px}
+  .logo__mono{font-size:64px}
+  .logo__name{font-size:17px}
+  .actions .btn{flex:1 1 200px}
+  .cta .actions .btn{flex:1 1 100%}
+  .map{height:360px}
+  .topbar .btn span{display:none}
+  .topbar .btn{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== ICON SPRITE ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-credit" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-octagon" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></symbol>
+</svg>
+
+<!-- ====== STICKY HEADER ====== -->
+<header class="topbar" id="topbar">
+  <div class="container topbar__inner">
+    <a href="#inicio" class="logo logo--sm" aria-label="Belchior & Caldas Advocacia — início">
+      <span class="logo__mono">B<i>&amp;</i>C</span>
+      <span class="logo__text"><span class="logo__name">Belchior &amp; Caldas</span><span class="logo__sub">Advocacia</span></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#areas">Áreas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--gold btn--sm" data-wa="" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ====== HERO ====== -->
+<section class="hero" id="inicio">
+  <div class="hero__slides" aria-hidden="true">
+    <div class="hero__slide is-active" style="background-image:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1920&q=75&auto=format&fit=crop')"></div>
+    <div class="hero__slide" style="background-image:url('https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=1920&q=75&auto=format&fit=crop')"></div>
+    <div class="hero__slide" style="background-image:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1920&q=75&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="container">
+    <div class="logo">
+      <span class="logo__mono">B<i>&amp;</i>C</span>
+      <span class="logo__name">Belchior &amp; Caldas</span>
+      <span class="logo__sub">Advocacia</span>
+    </div>
+    <h1 class="hero__title">Escritório de Advocacia em Goiânia especializado em Advocacia Preventiva para pessoas e empresas.</h1>
+    <div class="divider"></div>
+    <p class="hero__desc">Quer evitar que um problema vire processo?<br>Conte com o Belchior &amp; Caldas para revisar contratos, orientar decisões e proteger o seu patrimônio e o seu negócio com segurança jurídica.</p>
+    <p class="hero__local"><svg class="ico"><use href="#i-pin"/></svg>St. Garavelo, Goiânia · Seg. a sex., das 8h às 18h</p>
+    <div class="actions">
+      <a class="btn btn--light" data-wa="" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="btn btn--ghost" href="tel:+5562985112128"><svg class="ico"><use href="#i-phone"/></svg>Ligação</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVIÇOS ====== -->
+<section class="section section--white" id="servicos">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="label">Como podemos ajudar</span>
+      <h2 class="section__title">Serviços de Advocacia Preventiva</h2>
+      <p class="lead">Prevenir custa menos do que remediar. Atuamos antes do conflito, para que você assine, negocie e decida com tranquilidade. Conheça as situações que mais chegam ao escritório.</p>
+    </div>
+    <div class="grid3">
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-search"/></svg></div>
+        <div class="card__tag">Consultoria</div>
+        <h3 class="card__title">Consultoria Jurídica Preventiva</h3>
+        <p class="card__desc">Vai tomar uma decisão importante e quer conhecer os riscos antes? Analisamos a sua situação e orientamos o caminho mais seguro, em linguagem clara.</p>
+        <p class="card__cases"><b>Principais casos:</b> Pareceres jurídicos, Análise de riscos, Assessoria mensal, Orientação antes de decisões.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="consultoria jurídica preventiva" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-pen"/></svg></div>
+        <div class="card__tag">Contratos</div>
+        <h3 class="card__title">Elaboração de Contratos</h3>
+        <p class="card__desc">Vai fechar um negócio, prestar um serviço ou formalizar um acordo? Redigimos contratos sob medida, com cláusulas que protegem você de verdade.</p>
+        <p class="card__cases"><b>Principais casos:</b> Prestação de serviços, Parcerias, Compra e venda, Confissão de dívida.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="elaboração de contrato" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-clip"/></svg></div>
+        <div class="card__tag">Contratos</div>
+        <h3 class="card__title">Revisão Antes de Assinar</h3>
+        <p class="card__desc">Recebeu um contrato pronto para assinar? Revisamos cada cláusula, apontamos os riscos escondidos e negociamos ajustes antes da assinatura.</p>
+        <p class="card__cases"><b>Principais casos:</b> Multas e prazos, Garantias, Cláusulas abusivas, Aditivos e distratos.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="revisão de contrato" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-mail"/></svg></div>
+        <div class="card__tag">Extrajudicial</div>
+        <h3 class="card__title">Notificações e Acordos</h3>
+        <p class="card__desc">Tem um impasse com cliente, fornecedor, inquilino ou vizinho? Buscamos a solução por notificação e acordo formal, sem precisar entrar na Justiça.</p>
+        <p class="card__cases"><b>Principais casos:</b> Notificação extrajudicial, Cobrança amigável, Termos de acordo, Negociação.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="notificação ou acordo extrajudicial" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-building"/></svg></div>
+        <div class="card__tag">Empresarial</div>
+        <h3 class="card__title">Abertura e Organização de Empresas</h3>
+        <p class="card__desc">Vai abrir uma empresa ou ter um sócio? Estruturamos o negócio desde o início para evitar conflitos e proteger o seu patrimônio pessoal.</p>
+        <p class="card__cases"><b>Principais casos:</b> Contrato social, Acordo de sócios, Alterações contratuais, Tipo de empresa.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="abertura ou organização de empresa" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-brief"/></svg></div>
+        <div class="card__tag">Empresarial</div>
+        <h3 class="card__title">Trabalhista Preventivo</h3>
+        <p class="card__desc">Tem funcionários e quer evitar reclamações trabalhistas? Revisamos contratos, rotinas e documentos para que a empresa cumpra a lei e fique protegida.</p>
+        <p class="card__cases"><b>Principais casos:</b> Contratos de trabalho, Admissões e demissões, Regulamento interno, Controle de jornada.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="trabalhista preventivo para empresa" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-lock"/></svg></div>
+        <div class="card__tag">Empresarial</div>
+        <h3 class="card__title">LGPD e Documentos do Negócio</h3>
+        <p class="card__desc">Coleta dados de clientes ou vende pela internet? Adequamos a empresa à Lei Geral de Proteção de Dados e preparamos os documentos que dão segurança às operações.</p>
+        <p class="card__cases"><b>Principais casos:</b> Adequação à LGPD, Política de privacidade, Termos de uso, Contratos com fornecedores.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="LGPD e documentos da empresa" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-home"/></svg></div>
+        <div class="card__tag">Imobiliário</div>
+        <h3 class="card__title">Compra, Venda e Locação de Imóveis</h3>
+        <p class="card__desc">Vai comprar, vender ou alugar? Analisamos a documentação do imóvel e das partes e preparamos o contrato para que o negócio seja seguro.</p>
+        <p class="card__cases"><b>Principais casos:</b> Matrícula e certidões, Compra e venda, Locação, Regularização.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="compra, venda ou locação de imóvel" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg class="ico"><use href="#i-users"/></svg></div>
+        <div class="card__tag">Patrimonial</div>
+        <h3 class="card__title">Planejamento Sucessório</h3>
+        <p class="card__desc">Quer organizar o patrimônio e evitar brigas e custos com inventário no futuro? Planejamos a sucessão de acordo com a realidade da sua família.</p>
+        <p class="card__cases"><b>Principais casos:</b> Holding familiar, Testamento, Doação em vida, Pacto antenupcial.</p>
+        <a class="btn btn--dark btn--sm btn--block" data-wa="planejamento sucessório" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta">
+  <div class="container cta__grid">
+    <div class="cta__media reveal">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000&q=75&auto=format&fit=crop" alt="Advogado analisando documentos" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h2 class="cta__title">Precisa de apoio jurídico?</h2>
+      <p class="cta__subtitle">Consulte antes de decidir.</p>
+      <p class="cta__text">Uma orientação no momento certo evita prejuízos, discussões e processos. Fale com o escritório e tire suas dúvidas antes de assinar, investir ou fechar um negócio.</p>
+      <div class="actions">
+        <a class="btn btn--gold" data-wa="" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn btn--ghost" href="tel:+5562985112128"><svg class="ico"><use href="#i-phone"/></svg>Ligação</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="section section--white" id="duvidas">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="label">Dúvidas frequentes</span>
+      <h2 class="section__title">Principais Dúvidas dos Clientes<br>O Advogado Responde</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq__item" open>
+        <summary class="faq__q">Como faço para agendar um atendimento?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">É simples: chame no WhatsApp (62) 98511-2128 ou ligue para o escritório. O atendimento presencial acontece de segunda a sexta, das 8h às 18h, na Avenida Liberdade, R. 1-B, nº 32, Qd. 159, no St. Garavelo, em Goiânia.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">O que é advocacia preventiva?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">É a atuação do advogado antes do problema: revisar contratos, orientar decisões e organizar documentos para reduzir riscos e evitar disputas na Justiça. Em vez de resolver um conflito, você evita que ele aconteça.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Por que procurar um advogado antes de assinar um contrato?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Depois de assinado, mudar uma cláusula depende da concordância da outra parte. A revisão prévia aponta multas, prazos, garantias e obrigações que podem pesar no futuro, enquanto ainda dá tempo de negociar.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">A advocacia preventiva é só para empresas?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Não. Ela também protege pessoas físicas: na compra ou no aluguel de um imóvel, em acordos entre familiares, na organização da herança e em qualquer contrato importante do dia a dia.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Prevenir sai mais barato do que um processo?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Na maioria dos casos, sim. Uma consulta ou a revisão de um documento costuma custar bem menos do que um processo judicial, que envolve custas, honorários e pode levar anos até a decisão final.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Quanto custa contratar o escritório?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Os honorários variam de acordo com o tipo e a complexidade de cada serviço, sempre observando a Tabela de Honorários da OAB-GO. Valores e condições são apresentados de forma clara e transparente antes de qualquer contratação.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Quais documentos devo levar no primeiro atendimento?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Documento pessoal com foto e tudo o que estiver relacionado ao assunto: contratos e minutas, propostas recebidas, escritura ou matrícula do imóvel, contrato social da empresa, notificações e prints de conversas.</div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Posso tirar dúvidas pelo WhatsApp antes de ir ao escritório?<svg class="ico"><use href="#i-down"/></svg></summary>
+        <div class="faq__a">Sim. O primeiro contato pode ser feito pelo WhatsApp: conte brevemente a sua situação e o escritório orienta sobre os próximos passos e os documentos necessários.</div>
+      </details>
+    </div>
+    <div class="center reveal">
+      <a class="btn btn--dark" data-wa="uma dúvida jurídica" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Quero tirar minha dúvida pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOBRE ====== -->
+<section class="section" id="sobre">
+  <div class="container">
+    <div class="sobre__grid">
+      <div class="sobre__text reveal">
+        <span class="label">Quem somos</span>
+        <h2 class="sobre__title">Belchior &amp; Caldas Advocacia</h2>
+        <p>O escritório <strong>Belchior &amp; Caldas Advocacia</strong> atua com foco em <strong>advocacia preventiva</strong>: orientar pessoas e empresas para que tomem decisões com segurança e evitem disputas na Justiça. Localizado no St. Garavelo, em Goiânia, oferece atendimento presencial e um canal direto pelo WhatsApp.</p>
+        <p>Nossa atuação abrange <strong>consultoria jurídica, contratos, Direito Empresarial, Direito Imobiliário e planejamento patrimonial e sucessório</strong>, sempre com explicações claras e soluções pensadas para a realidade de cada cliente.</p>
+        <p>Cada caso é analisado com atenção aos detalhes, porque é no detalhe de um contrato ou de uma decisão que se evita o problema de amanhã.</p>
+      </div>
+      <aside class="profile reveal">
+        <div class="profile__img" style="background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=75&auto=format&fit=crop')" role="img" aria-label="Ambiente de escritório"></div>
+        <div class="profile__body">
+          <div class="member">
+            <div class="member__name">Belchior &amp; Caldas</div>
+            <div class="member__role">Advocacia Preventiva · Goiânia - GO</div>
+          </div>
+          <div class="insta">
+            <span class="insta__ico" style="background:var(--ink);color:var(--gold-soft)"><svg class="ico"><use href="#i-clock"/></svg></span>
+            <span><b>Seg. a sex., das 8h às 18h</b><span>Fechado aos sábados e domingos</span></span>
+          </div>
+          <div class="actions">
+            <a class="btn btn--dark btn--sm" data-wa="" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale conosco</a>
+            <a class="btn btn--outline btn--sm" href="tel:+5562985112128"><svg class="ico"><use href="#i-phone"/></svg>Ligação</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="gallery reveal">
+      <button class="arrow arrow--prev" data-scroll="gallery" data-dir="-1" aria-label="Foto anterior"><svg class="ico"><use href="#i-left"/></svg></button>
+      <div class="gallery__track" id="gallery">
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=70&auto=format&fit=crop" alt="Estátua da Justiça" loading="lazy"></div>
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=700&q=70&auto=format&fit=crop" alt="Estante com livros jurídicos" loading="lazy"></div>
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=700&q=70&auto=format&fit=crop" alt="Assinatura de contrato" loading="lazy"></div>
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1593115057322-e94b77572f20?w=700&q=70&auto=format&fit=crop" alt="Martelo da justiça" loading="lazy"></div>
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=70&auto=format&fit=crop" alt="Escritório" loading="lazy"></div>
+        <div class="gallery__item"><img src="https://images.unsplash.com/photo-1453945619913-79ec89a82c51?w=700&q=70&auto=format&fit=crop" alt="Fachada de tribunal" loading="lazy"></div>
+      </div>
+      <button class="arrow arrow--next" data-scroll="gallery" data-dir="1" aria-label="Próxima foto"><svg class="ico"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ÁREAS ====== -->
+<section class="section section--white" id="areas">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="label">Áreas de atuação</span>
+      <h2 class="section__title">Serviços Advocatícios</h2>
+      <p class="lead">Atuamos de forma preventiva em cinco frentes, para dar segurança jurídica às decisões da sua vida pessoal e do seu negócio.</p>
+    </div>
+    <div class="areas">
+      <article class="area reveal">
+        <div class="area__media" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=70&auto=format&fit=crop')" role="img" aria-label="Análise de documentos"></div>
+        <div class="area__body">
+          <h3 class="area__title">Consultoria Jurídica Preventiva</h3>
+          <p class="area__desc">Orientação antes de decisões importantes, pareceres, análise de riscos, notificações extrajudiciais e assessoria jurídica contínua, para que você aja com segurança e evite conflitos.</p>
+          <a class="btn btn--dark btn--sm btn--block" data-wa="Consultoria Jurídica Preventiva" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale Conosco</a>
+        </div>
+      </article>
+      <article class="area reveal">
+        <div class="area__media" style="background-image:url('https://images.unsplash.com/photo-1521791055366-0d553872125f?w=800&q=70&auto=format&fit=crop')" role="img" aria-label="Assinatura de contrato"></div>
+        <div class="area__body">
+          <h3 class="area__title">Contratos</h3>
+          <p class="area__desc">Elaboração, revisão e negociação de contratos civis e empresariais: prestação de serviços, parcerias, compra e venda, confissão de dívida, aditivos e distratos, com cláusulas claras e equilibradas.</p>
+          <a class="btn btn--dark btn--sm btn--block" data-wa="Contratos" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale Conosco</a>
+        </div>
+      </article>
+      <article class="area reveal">
+        <div class="area__media" style="background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=70&auto=format&fit=crop')" role="img" aria-label="Escritório de empresa"></div>
+        <div class="area__body">
+          <h3 class="area__title">Direito Empresarial</h3>
+          <p class="area__desc">Abertura e organização de empresas, contrato social, acordo de sócios, trabalhista preventivo, adequação à LGPD e documentos do negócio, para que a empresa cresça protegida.</p>
+          <a class="btn btn--dark btn--sm btn--block" data-wa="Direito Empresarial" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale Conosco</a>
+        </div>
+      </article>
+      <article class="area reveal">
+        <div class="area__media" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=70&auto=format&fit=crop')" role="img" aria-label="Imóvel"></div>
+        <div class="area__body">
+          <h3 class="area__title">Direito Imobiliário</h3>
+          <p class="area__desc">Análise da documentação do imóvel e das partes, contratos de compra e venda e de locação e regularização de imóveis, para que o seu negócio imobiliário aconteça sem surpresas.</p>
+          <a class="btn btn--dark btn--sm btn--block" data-wa="Direito Imobiliário" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale Conosco</a>
+        </div>
+      </article>
+      <article class="area reveal">
+        <div class="area__media" style="background-image:url('https://images.unsplash.com/photo-1609220136736-443140cffec6?w=800&q=70&auto=format&fit=crop')" role="img" aria-label="Família ao ar livre"></div>
+        <div class="area__body">
+          <h3 class="area__title">Planejamento Patrimonial e Sucessório</h3>
+          <p class="area__desc">Holding familiar, testamento, doação em vida e pacto antenupcial, organizando o patrimônio com antecedência para proteger a família e reduzir custos e conflitos no futuro.</p>
+          <a class="btn btn--dark btn--sm btn--block" data-wa="Planejamento Patrimonial e Sucessório" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Fale Conosco</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DIFERENCIAIS ====== -->
+<section class="section" id="diferenciais">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="label">Por que escolher o Belchior &amp; Caldas</span>
+      <h2 class="section__title">Nossos Diferenciais</h2>
+    </div>
+    <div class="grid3">
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-check"/></svg></div><div class="dif__title">Foco em Prevenção</div><div class="dif__sub">Resolver antes que vire processo</div></div>
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-chat"/></svg></div><div class="dif__title">Atendimento pelo WhatsApp</div><div class="dif__sub">Contato direto e rápido</div></div>
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-building"/></svg></div><div class="dif__title">Escritório Físico</div><div class="dif__sub">St. Garavelo, Goiânia</div></div>
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-users"/></svg></div><div class="dif__title">Pessoas e Empresas</div><div class="dif__sub">Soluções para cada realidade</div></div>
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-doc"/></svg></div><div class="dif__title">Linguagem Clara</div><div class="dif__sub">Tudo explicado sem juridiquês</div></div>
+      <div class="dif reveal"><div class="icon-circle"><svg class="ico"><use href="#i-zap"/></svg></div><div class="dif__title">Atendimento Ágil e Próximo</div><div class="dif__sub">Seg. a sex., das 8h às 18h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTATO ====== -->
+<section class="section section--white" id="contato" style="padding-top:24px">
+  <div class="container">
+    <div class="contact reveal">
+      <form class="contact__form" id="form" novalidate>
+        <h2 class="contact__title">Converse Conosco</h2>
+        <p class="contact__sub">Preencha o formulário e envie sua mensagem direto para o WhatsApp do escritório.</p>
+        <div class="row">
+          <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" placeholder="Seu nome completo" required></div>
+          <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" placeholder="(62) 00000-0000"></div>
+        </div>
+        <div class="field"><label for="f-area">Assunto</label>
+          <select id="f-area" name="area">
+            <option>Consultoria Jurídica Preventiva</option>
+            <option>Contratos</option>
+            <option>Direito Empresarial</option>
+            <option>Direito Imobiliário</option>
+            <option>Planejamento Patrimonial e Sucessório</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Como podemos te ajudar?</label><textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre a sua situação"></textarea></div>
+        <button class="btn btn--light btn--block" type="submit"><svg class="ico ico--fill"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
+        <p class="contact__hint">Ao enviar, você será direcionado ao WhatsApp do escritório com a sua mensagem pronta. Seus dados são tratados com sigilo.</p>
+      </form>
+      <div class="contact__media" style="background-image:url('https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=1000&q=70&auto=format&fit=crop')">
+        <div class="logo">
+          <span class="logo__mono">B<i>&amp;</i>C</span>
+          <span class="logo__name">Belchior &amp; Caldas</span>
+          <span class="logo__sub">Advocacia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LOCALIZAÇÃO ====== -->
+<section class="local" id="localizacao">
+  <div class="container reveal">
+    <div class="divider" style="margin-top:0"></div>
+    <h2 class="local__title">Localização</h2>
+    <p class="local__sub">Avenida Liberdade, R. 1-B, nº 32, Qd. 159 — St. Garavelo, Goiânia - GO, 74930-550</p>
+    <div class="local__info">
+      <span><svg class="ico"><use href="#i-clock"/></svg>Seg. a sex., 08:00 às 18:00</span>
+      <span><svg class="ico"><use href="#i-phone"/></svg>(62) 98511-2128</span>
+      <span><svg class="ico"><use href="#i-chat"/></svg>Atendimento pelo WhatsApp</span>
+    </div>
+  </div>
+  <div class="map">
+    <iframe title="Mapa — Belchior & Caldas Advocacia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-16.7732211,-49.335267&z=16&hl=pt-BR&output=embed"></iframe>
+    <div class="map__btns">
+      <a class="btn btn--light btn--sm" href="https://maps.google.com/?cid=1543987946617969353" target="_blank" rel="noopener">Abrir no Maps <svg class="ico"><use href="#i-ext"/></svg></a>
+      <a class="btn btn--gold btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=-16.7732211,-49.335267" target="_blank" rel="noopener"><svg class="ico"><use href="#i-nav"/></svg>Como chegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="logo">
+          <span class="logo__mono">B<i>&amp;</i>C</span>
+          <span class="logo__name">Belchior &amp; Caldas</span>
+          <span class="logo__sub">Advocacia</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__title">Localização</h3>
+        <address>Avenida Liberdade, R. 1-B, nº 32, Qd. 159<br>St. Garavelo, Goiânia - GO<br>74930-550</address>
+      </div>
+      <div>
+        <h3 class="footer__title">Contato</h3>
+        <ul>
+          <li><a href="tel:+5562985112128"><svg class="ico"><use href="#i-phone"/></svg>(62) 98511-2128</a></li>
+          <li><a data-wa="" href="#" target="_blank" rel="noopener"><svg class="ico ico--fill"><use href="#i-wa"/></svg>WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Horário</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-clock"/></svg>Seg. a sex., 08:00 às 18:00</li>
+          <li><svg class="ico"><use href="#i-clock"/></svg>Sáb. e dom.: fechado</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__disc">Este site tem caráter exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do Conselho Federal da OAB. As informações aqui contidas não substituem a consulta com um advogado.</p>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Belchior &amp; Caldas Advocacia — Todos os direitos reservados.</span>
+      <span>Goiânia · GO</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ico ico--fill"><use href="#i-wa"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var WA = '5562985112128';
+  function waLink(topic){
+    var msg = topic
+      ? 'Olá! Vim pelo site do Belchior & Caldas e gostaria de falar sobre ' + topic + '.'
+      : 'Olá! Vim pelo site do Belchior & Caldas e gostaria de um atendimento.';
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = waLink(a.getAttribute('data-wa')); });
+
+  // form -> WhatsApp
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target;
+    var nome = f.nome.value.trim(), tel = f.telefone.value.trim(), area = f.area.value, msg = f.mensagem.value.trim();
+    if(!nome){ f.nome.focus(); f.nome.style.borderColor = '#e06666'; return; }
+    var text = 'Olá! Vim pelo site do Belchior & Caldas.\n\n*Nome:* ' + nome + (tel ? '\n*Telefone:* ' + tel : '') + '\n*Assunto:* ' + area + (msg ? '\n*Mensagem:* ' + msg : '');
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank');
+  });
+
+  // hero slideshow
+  var slides = document.querySelectorAll('.hero__slide'), cur = 0;
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function(){
+      slides[cur].classList.remove('is-active');
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add('is-active');
+    }, 6000);
+  }
+
+  // carousels
+  document.querySelectorAll('[data-scroll]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var track = document.getElementById(btn.getAttribute('data-scroll'));
+      var item = track.firstElementChild;
+      var step = item ? item.getBoundingClientRect().width + 22 : 300;
+      track.scrollBy({ left: step * Number(btn.getAttribute('data-dir')), behavior: 'smooth' });
+    });
+  });
+
+  // sticky header
+  var bar = document.getElementById('topbar'), hero = document.getElementById('inicio');
+  function onScroll(){ bar.classList.toggle('is-visible', window.scrollY > hero.offsetHeight - 120); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('is-in'); }); }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
